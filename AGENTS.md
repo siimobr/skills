@@ -140,14 +140,14 @@ pnpm run -C scripts sync-agents.ts
 
 ## Code Style
 
-This project uses Prettier for code formatting. **Always run `pnpm format` before committing changes** to ensure consistent formatting.
+Run `pnpm format:check` before committing. Use Prettier on changed files as needed. Report unrelated formatting failures without rewriting those files.
 
 ```bash
-# Format all files
-pnpm format
-
-# Check formatting without fixing
+# Check formatting without changing files
 pnpm format:check
+
+# Format a changed file
+pnpm exec prettier --write path/to/changed-file.ts
 ```
 
 CI will fail if code is not properly formatted.
