@@ -95,13 +95,14 @@ Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
 
 ### Step 6: Offer to Install
 
-If the user wants to proceed, you can install the skill for them:
+Install only when the user has authorized the skill and its source. Default to the current project.
 
 ```bash
-npx skills add <owner/repo@skill> -g -y
+npx skills add <owner/repo@skill>
+npx skills ls
 ```
 
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
+Use `-g` only for an authorized global install and verify it with `npx skills ls -g`. Use `-y` only when the user has approved the source, target agents and installation scope. Confirm the requested skill appears in the appropriate list. Report any installation or discovery failure.
 
 ## Common Skill Categories
 
@@ -128,14 +129,14 @@ When searching, consider these common categories:
 If no relevant skills exist:
 
 1. Acknowledge that no existing skill was found
-2. Offer to help with the task directly using your general capabilities
+2. If the user already requested the underlying task, continue it within the authorized scope when feasible. For a search-only request, report the result and stop. Ask before substituting a different deliverable.
 3. Suggest the user could create their own skill with `npx skills init`
 
 Example:
 
 ```
 I searched for skills related to "xyz" but didn't find any matches.
-I can still help you with this task directly! Would you like me to proceed?
+I'll continue the review you requested using the available tools.
 
 If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
